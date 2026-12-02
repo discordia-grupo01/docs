@@ -22,14 +22,15 @@ La pregunta de este ADR es con qué tecnología se arma el cliente de escritorio
 - Abre una ventana de 1280 x 800 sin barra de menú y carga `https://discordia-g1.vercel.app`. En desarrollo carga `http://localhost:3000`, y con la variable de entorno `DISCORDIA_URL` se puede apuntar a cualquier otra.
 - Corre la página con `contextIsolation`, `sandbox` y sin `nodeIntegration`. La web no tiene acceso a Node ni al sistema de archivos: se comporta igual que en un navegador.
 - Deja abrir dentro de la app solo el popup de `accounts.google.com`, que es el que usa el botón de Google (ADR-040). Cualquier otro link que abra una ventana nueva, como un adjunto o un link de un mensaje, se abre en el navegador del sistema.
-- Da permisos solo a la web de Discordia y solo los que usa: micrófono para la voz de LiveKit (ADR-003), notificaciones, pantalla completa y portapapeles.
+- Da permisos solo a la web de Discordia y solo los que usa: micrófono y compartir pantalla para la voz de LiveKit (ADR-003), notificaciones, pantalla completa y portapapeles.
+- Atiende el pedido de compartir pantalla, porque Electron no trae el selector que muestra Chrome. En Linux con Wayland elige el selector del sistema. En Windows y en Linux con X11, la app abre una ventana propia con las pantallas y ventanas disponibles, y en Windows comparte también el audio del sistema.
 - Permite una sola instancia: si se abre de nuevo, enfoca la ventana que ya estaba.
 
 **La sesión funciona igual que en el navegador.** La ventana es un Chromium que guarda cookies, así que la cookie `discordia_session` del BFF se guarda en el perfil de la app y no cambia nada de la ADR-044.
 
 **Sin conexión se muestra una pantalla propia, no la página de error de Chromium.** Hay dos casos:
 
-- **La app se abre sin red.** La URL no carga y Electron recibe `did-fail-load`. En ese caso carga `desktop/offline.html`, una página local con el logo animado y el texto "Sin conexión. Reintentando…". La página vuelve a probar la URL cada 5 segundos y cada vez que el sistema avisa que volvió la red. Cuando responde, navega a la app. Es HTML sin dependencias porque se abre justamente cuando no se puede descargar nada.
+- **La app se abre sin red.** La URL no carga y Electron recibe `did-fail-load`. En ese caso carga `desktop/offline.html`, una página local con el logo animado y el texto "Sin conexión. Reintentando…". Mientras se muestra, `main.js` prueba la URL cada 5 segundos y, cuando responde, vuelve a cargar la app. La página no recibe la URL ni navega por su cuenta, así que no hay ningún valor que se pueda manipular desde afuera. Es HTML sin dependencias porque se abre justamente cuando no se puede descargar nada.
 - **Se corta la red con la app abierta.** Lo resuelve la web: el web-client y el backoffice muestran la misma pantalla encima de todo mientras `navigator.onLine` sea falso, y la sacan cuando vuelve. Como eso vive en la web, también lo ve quien usa Discordia desde el navegador. En el backoffice el logo y la animación son los mismos, sobre el fondo propio del panel.
 
 **Los instaladores los arma `electron-builder`**: `npm run dist:linux` genera un AppImage y un `.deb`, y `npm run dist:win` un instalador NSIS para Windows. Quedan en `desktop/dist/`, que está en el `.gitignore`. `desktop/` también está en el `.dockerignore`, para que la imagen del web-client no copie Electron.
