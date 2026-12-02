@@ -358,8 +358,15 @@ function shotFigure(tag, dir) {
   return `<figure class="shot">${img}${caption}</figure>`;
 }
 
+function isWideShot(tag, dir) {
+  const src = attrOf(tag, "src");
+  const size = src.startsWith("http") ? null : imageSize(path.join(dir, src));
+  return size !== null && size.width > size.height;
+}
+
 function shotGroup(tags, cols, dir) {
-  return `<div class="shots cols-${cols}">${tags.map((tag) => shotFigure(tag, dir)).join("")}</div>`;
+  const wide = tags.every((tag) => isWideShot(tag, dir)) ? " wide" : "";
+  return `<div class="shots cols-${cols}${wide}">${tags.map((tag) => shotFigure(tag, dir)).join("")}</div>`;
 }
 
 function shotTables(html, dir) {
@@ -378,6 +385,7 @@ function shotAsides(html, dir) {
     new RegExp(`(^|\\n)(<img\\b[^>]*>)\\n([\\s\\S]*?)(?=${stop.source})`, "g"),
     (match, lead, tag, body) => {
       if (onlyTagsAndSpace(body)) return match;
+      if (isWideShot(tag, dir)) return `${lead}${shotGroup([tag], 1, dir)}\n${body}`;
       return `${lead}<div class="shot-aside">${shotGroup([tag], 1, dir)}<div class="shot-aside-body">${body}</div></div>`;
     },
   );
