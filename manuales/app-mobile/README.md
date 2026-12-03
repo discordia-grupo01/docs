@@ -170,7 +170,7 @@ Tocá un canal con **#** para abrirlo. Los mensajes más nuevos quedan abajo; pa
 
 Todos los formatos, con ejemplos, están en [Formato de mensajes](formato-de-mensajes.md).
 
-**Mencionar a alguien.** Escribí **@** y las primeras letras del nombre: la app te muestra los miembros que coinciden y elegís uno. La persona mencionada recibe un aviso aunque tenga el canal silenciado. Si escribís **#** y el nombre de un canal, queda como un link a ese canal.
+**Mencionar a alguien.** Escribí **@** y las primeras letras del nombre: la app te muestra los miembros que coinciden y elegís uno. La persona mencionada recibe un aviso aunque tenga el canal silenciado.
 
 <table>
   <tr>

@@ -87,7 +87,7 @@ Al tocar un link, se abre en el navegador del celular. Las direcciones sin `http
 | `### Título chico` | título chico |
 | `-# Texto chico` | texto chico y gris |
 
-El numeral va al principio del renglón y seguido de un espacio. Sin el espacio no es un título: `#general` sigue siendo un link al canal.
+El numeral va al principio del renglón y seguido de un espacio. Sin el espacio no es un título: `#general` se manda como texto común.
 
 El texto chico sirve para aclaraciones o notas al pie:
 
@@ -162,7 +162,7 @@ Una barra delante de cualquier otro carácter queda como está, así que algo co
 
 ## Menciones dentro del formato
 
-Las menciones a personas, roles, `@everyone` y canales funcionan dentro de cualquier formato. Por ejemplo, `**Atención @everyone**` se ve en negrita con la mención resaltada.
+Las menciones a personas, roles y `@everyone` funcionan dentro de cualquier formato. Por ejemplo, `**Atención @everyone**` se ve en negrita con la mención resaltada.
 
 La excepción es el código: si mencionás a alguien adentro de `` `...` `` o de un bloque de código, se manda como texto y esa persona no recibe aviso.
 
