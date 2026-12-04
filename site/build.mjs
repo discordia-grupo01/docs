@@ -384,7 +384,7 @@ function shotTables(html, dir) {
 }
 
 function shotAsides(html, dir) {
-  const stop = /\n(?=<h[1-6]\b|<div class="shots|<img\b)|$/;
+  const stop = /\n(?=<h[1-6]\b|<div class="shots|<img\b|<!-- fin-captura -->)|$/;
   return html.replace(
     new RegExp(`(^|\\n)(<img\\b[^>]*>)\\n([\\s\\S]*?)(?=${stop.source})`, "g"),
     (match, lead, tag, body) => {

@@ -23,10 +23,54 @@ Las capturas son de un Android con el tema oscuro. En iPhone la app se ve igual;
 
 ## 1. Instalar la app
 
-Hay dos maneras de tener Discordia en el celular:
+Hay dos maneras de usar Discordia en el celular: instalar el **APK de Android**, o abrirla adentro de **Expo Go**, una app gratis que se baja de la tienda. Cuál te conviene depende del teléfono que tengas y de lo que quieras hacer:
 
-- **APK de Android.** Es la app completa. Bajás el archivo, lo abrís y Android te va a pedir permiso para instalar apps de fuera de Play Store. Es la única versión que recibe notificaciones push y permite compartir pantalla en una llamada.
-- **Expo Go.** Sirve para probar la app sin instalar nada propio. Abrís Expo Go, escaneás el código QR que te pasen y la app se carga adentro. Funciona todo menos las notificaciones push y compartir pantalla.
+| Diferencias | APK de Android | Expo Go |
+|---|---|---|
+| Celulares | Solo Android | Android y iPhone |
+| Notificaciones push | Sí | No |
+| Compartir pantalla en una llamada | Sí | No |
+
+Todo lo demás funciona igual en las dos.
+
+<details>
+<summary><b>Instalar el APK en Android</b></summary>
+
+1. Desde el celular, entrá a la [última versión publicada](https://github.com/discordia-grupo01/app-mobile/releases/latest).
+2. Abajo de la descripción, en **Assets**, tocá el archivo que termina en `.apk` para bajarlo.
+3. Cuando termina la descarga, tocá **Abrir**. Si cerraste el aviso, el archivo queda en **Descargas**.
+4. Android te va a decir que esa app no tiene permiso para instalar aplicaciones desconocidas. Tocá **Configuración**, prendé **Permitir de esta fuente** y volvé atrás.
+5. Tocá **Instalar**. Si aparece un aviso de Play Protect, tocá **Instalar de todos modos**.
+6. Listo: abrí **Discordia** desde el cajón de aplicaciones.
+
+Para pasar a una versión nueva, repetís los mismos pasos: el APK nuevo se instala encima del anterior y no perdés la sesión.
+
+</details>
+
+<details>
+<summary><b>Usar Expo Go, con la app corriendo en tu computadora</b></summary>
+
+Esta opción es para quien tenga el código del proyecto y quiera probar sus propios cambios. El celular y la computadora tienen que estar en la misma red wifi.
+
+1. En la computadora, con [Node.js](https://nodejs.org) instalado, cloná el repositorio y entrá a la carpeta `app-mobile`.
+2. Copiá el archivo de variables e instalá las dependencias:
+
+   ```bash
+   cp .env.example .env
+   npm install
+   ```
+
+3. Levantá la app:
+
+   ```bash
+   npm start
+   ```
+
+4. La terminal muestra un código QR. Escanealo con Expo Go (Android) o con la cámara (iPhone).
+
+Si en vez de Expo Go preferís un build nativo en un emulador, `npm run android` (o `npm run ios`) compila la app en tu máquina, pero necesita el SDK de Android o Xcode. Está explicado en el [README de `app-mobile`](https://github.com/discordia-grupo01/app-mobile#readme).
+
+</details>
 
 ## 2. Crear una cuenta e iniciar sesión
 
@@ -819,5 +863,7 @@ En **Configuración → Boosts de servidor** tenés arriba cómo funcionan los n
 <img src="img/107-sin-conexion.jpg" width="260" alt="Aviso de sin conexión, con el botón Reintentar">
 
 **Aparece el cartel "Sin conexión" en un canal.** La app perdió la conexión con el servidor y no logró recuperarla sola. Tocá **Reintentar** para volver a conectarte, sin cerrar la app.
+
+<!-- fin-captura -->
 
 **Me sacaron de un servidor.** Si te expulsaron, podés volver con una invitación nueva. Si te banearon, no vas a poder entrar hasta que un moderador levante el baneo.
