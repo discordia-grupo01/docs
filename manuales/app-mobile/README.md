@@ -118,6 +118,17 @@ La pantalla tiene tres partes:
 
 Cuando un servidor o un canal tiene mensajes que no leíste, aparece un puntito blanco a su izquierda. Los números rojos son menciones o mensajes directos sin leer.
 
+### Marcar un servidor como leído
+
+<table>
+  <tr>
+    <td><img src="img/81-marcar-servidor-leido.jpg" width="260" alt="Opción Marcar como leído al mantener apretado un servidor"></td>
+    <td><img src="img/82-servidor-leido.jpg" width="260" alt="Los canales del servidor ya sin los puntitos de no leído"></td>
+  </tr>
+</table>
+
+Si se te juntaron mensajes que no te interesa leer, mantené apretado el ícono del servidor y tocá **Marcar como leído**: se van los puntitos de todos sus canales de una vez.
+
 ## 4. Servidores
 
 Un servidor es una comunidad: el grupo de la facultad, el de los amigos, el de una actividad que compartís con otros. Adentro se organiza en categorías y canales.
@@ -639,5 +650,9 @@ Si no te alcanzan los puntos, desde la misma pantalla podés ir a comprar más. 
 **No puedo entrar a un canal de voz.** Fijate que la app tenga permiso para usar el micrófono, en los ajustes del celular. Si dice que la voz no está disponible, esperá unos minutos y probá de nuevo.
 
 **No me llegan notificaciones push.** Solo funcionan en el APK, no en Expo Go. Revisá que estén prendidas en **Configuración → Notificaciones**, que el celular no tenga bloqueadas las notificaciones de la app y que no estés en **No molestar**.
+
+<img src="img/107-sin-conexion.jpg" width="260" alt="Aviso de sin conexión, con el botón Reintentar">
+
+**Aparece el cartel "Sin conexión" en un canal.** La app perdió la conexión con el servidor y no logró recuperarla sola. Tocá **Reintentar** para volver a conectarte, sin cerrar la app.
 
 **Me sacaron de un servidor.** Si te expulsaron, podés volver con una invitación nueva. Si te banearon, no vas a poder entrar hasta que un moderador levante el baneo.
