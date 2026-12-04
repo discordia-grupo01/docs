@@ -380,7 +380,20 @@ En **Estado de actividad** elegís cómo te ven los demás:
 
 **Ajustar qué te avisa.** Cada servidor y cada canal tiene su propia configuración: desde el menú del servidor (**Notificaciones**) o desde los tres puntos de un canal. Podés elegir que te avise **Todos los mensajes**, **Solo menciones** o **Nada**, o silenciarlo del todo. Si un canal no tiene una configuración propia, usa la del servidor; eso es lo que significa la etiqueta "Heredado del servidor".
 
-**Notificaciones push.** En el APK, cuando no tenés la app abierta, te llegan al celular las menciones y los mensajes directos. Las prendés o apagás desde **Configuración → Notificaciones**.
+### Notificaciones push
+
+<table>
+  <tr>
+    <td><img src="img/111-notificacion-push.gif" width="260" alt="Aviso de una mención que llega al celular con la app cerrada"></td>
+    <td><img src="img/112-notificaciones-celular.jpg" width="260" alt="Un mensaje directo y una mención de Discordia en el panel de notificaciones del celular"></td>
+  </tr>
+</table>
+
+**Te llegan aunque no tengas la app abierta.** En el APK, los mensajes directos y las menciones aparecen como aviso en el celular. El aviso te dice quién escribió y dónde: en un directo, el nombre de la persona y el mensaje; en un canal, el nombre de quien escribió con el canal, y abajo el servidor y el mensaje, con la mención mostrada por el nombre del rol. Tocá el aviso y la app se abre en esa conversación.
+
+**Mientras no las abras** se van juntando en el panel de notificaciones del celular y el ícono de Discordia queda con el número de pendientes. Cuando entrás a la conversación, el aviso se borra solo.
+
+**Qué te avisa.** Valen las mismas preferencias de más arriba: si silenciaste un servidor o un canal, tampoco te llega el aviso al celular. Para prenderlas o apagarlas del todo, entrá a **Configuración → Notificaciones**.
 
 ## 11. Administrar un servidor
 
@@ -753,9 +766,9 @@ Cada boost cuesta 100 puntos, no vence y suma una unidad al servidor. Cuando el 
 | 2 | 15 | banner del servidor y adjuntos de hasta 25 MB para todos |
 | 3 | 30 | link de invitación propio, que no vence, e insignia de Servidor Boosteado |
 
-<img src="img/103-servidor-boosteado.jpg" width="260" alt="Servidor en el nivel máximo, con banner e insignia">
+<img src="img/113-icono-animado-vertical.gif" width="260" alt="Servidor en el nivel máximo: banner, insignia de Servidor Boosteado e ícono animado con su anillo dorado">
 
-Un servidor que llegó al nivel máximo se nota apenas entrás: tiene su banner arriba, la insignia de **Servidor Boosteado** al lado del nombre y el ícono con un anillo dorado en la barra de la izquierda.
+Un servidor que llegó al nivel máximo se nota apenas entrás: tiene su banner arriba, la insignia de **Servidor Boosteado** al lado del nombre y el ícono con un anillo dorado en la barra de la izquierda. Si el dueño le puso un GIF de ícono, desde el nivel 1 se mueve, y lo ven todos los miembros.
 
 <table>
   <tr>
