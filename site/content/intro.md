@@ -19,6 +19,7 @@ Cada sección sale de los repositorios y se actualiza sola:
 - **OpenAPI:** la API REST de cada servicio, leída de su repositorio.
 - **AsyncAPI:** los eventos que viajan por RabbitMQ y quién los publica y los consume.
 - **Operación:** cómo se reintentan los eventos fallidos y otros documentos para operar el sistema.
+- **Retrospectiva:** qué nos pareció la materia, el TP y el grupo, y cómo se ve cada integrante antes y después de cursar.
 
 ## Quiénes lo hicieron
 
