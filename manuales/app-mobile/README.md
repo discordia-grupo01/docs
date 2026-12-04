@@ -177,6 +177,10 @@ Tocá un canal con **#** para abrirlo. Los mensajes más nuevos quedan abajo; pa
 
 **Escribir.** Usá el cuadro de abajo y tocá la flecha para mandar. Con el clip adjuntás archivos (hasta 10 MB cada uno, o 50 MB si tenés Premium) y con la carita agregás emojis.
 
+Si el archivo pesa más de lo permitido, el mensaje no se manda y la app te avisa debajo del cuadro de texto, con las dos formas de subir el límite: el nivel 2 de boosts lo lleva a 25 MB para todos los miembros de ese servidor, y Premium te da 50 MB en cualquiera.
+
+<img src="img/85-adjunto-pasado-de-tamano.jpg" width="260" alt="Aviso de que el archivo supera el límite, con las opciones para subirlo">
+
 **Darle formato al texto.** Los mensajes aceptan símbolos al estilo Markdown: `**negrita**`, `*cursiva*`, `~~tachado~~`, `||spoiler||`, listas, citas, títulos y bloques de código, entre otros. En la app los símbolos se ven mientras escribís y el formato aparece cuando mandás el mensaje.
 
 <table>
@@ -652,6 +656,21 @@ Desde ese momento, cuando cierres sesión en este celular, vas a poder [entrar c
 
 Elegís entre el **modo oscuro** y el **modo claro**. El cambio se aplica en toda la app al instante.
 
+### Estado de la plataforma
+
+<table>
+  <tr>
+    <td><img src="img/106-estado-plataforma-normal.jpg" width="260" alt="Estado de la plataforma sin incidentes"></td>
+    <td><img src="img/105-estado-plataforma.jpg" width="260" alt="Estado de la plataforma con un mantenimiento en curso y un incidente activo"></td>
+  </tr>
+</table>
+
+En **Configuración → Estado de la plataforma** ves cómo anda Discordia en este momento. Cuando está todo bien, el resumen de arriba lo dice y no hay nada más. Cuando hay algo, ese resumen cambia, por ejemplo a un mantenimiento en curso, y abajo aparecen los **incidentes activos**: qué está pasando, a qué parte de la app afecta y desde cuándo.
+
+<img src="img/110-barra-incidente.jpg" width="260" alt="Barra de aviso de un incidente, arriba de todo">
+
+Mientras haya un incidente abierto, la app te avisa con una barra arriba de todo, la veas en la pantalla que la veas. Con **Ver estado** llegás a esta pantalla, y con la cruz la ocultás hasta que abras la app de nuevo.
+
 ## 13. Premium, puntos y boosts
 
 Hay dos cosas que se pagan, y conviene no confundirlas:
@@ -685,6 +704,17 @@ Los pagos se hacen en Mercado Pago. Discordia no guarda los datos de tu tarjeta.
 - **Emojis animados**: podés usar emojis GIF en tus mensajes y reacciones.
 - **Emojis de todos tus servidores**: en el selector de emojis, la pestaña **Del servidor** te muestra los emojis propios de todos los servidores de los que sos miembro, no solo los del servidor donde estás escribiendo.
 - **Insignia Premium**: aparece al lado de tu nombre en tu perfil, para vos y para los demás.
+
+<table>
+  <tr>
+    <td><img src="img/108-emojis-de-todos-los-servidores.jpg" width="260" alt="La pestaña Del servidor del selector de emojis, con los emojis de varios servidores"></td>
+    <td><img src="img/109-reaccion-premium.jpg" width="260" alt="Aviso de que sumarse a una reacción con un emoji animado es de Premium"></td>
+  </tr>
+</table>
+
+Así se ve la pestaña **Del servidor** del selector de emojis: los de la comunidad donde estás escribiendo y también los de los otros servidores de los que sos miembro, agrupados por servidor. Los que necesitan Premium, como los animados y los de otras comunidades, llevan una insignia chiquita, y abajo queda el acceso para suscribirte.
+
+Con las reacciones pasa lo mismo. Si tocás una que alguien hizo con un emoji animado y no tenés Premium, la app te explica por qué no podés sumarte. Verla, la ves igual que todos.
 
 <img src="img/56-perfil-premium.jpg" width="260" alt="Perfil con la insignia Premium">
 
@@ -723,6 +753,10 @@ Cada boost cuesta 100 puntos, no vence y suma una unidad al servidor. Cuando el 
 | 2 | 15 | banner del servidor y adjuntos de hasta 25 MB para todos |
 | 3 | 30 | link de invitación propio, que no vence, e insignia de Servidor Boosteado |
 
+<img src="img/103-servidor-boosteado.jpg" width="260" alt="Servidor en el nivel máximo, con banner e insignia">
+
+Un servidor que llegó al nivel máximo se nota apenas entrás: tiene su banner arriba, la insignia de **Servidor Boosteado** al lado del nombre y el ícono con un anillo dorado en la barra de la izquierda.
+
 <table>
   <tr>
     <td><img src="img/62-boostear-servidor.jpg" width="260" alt="Pantalla para boostear un servidor"></td>
@@ -743,6 +777,21 @@ Cada boost cuesta 100 puntos, no vence y suma una unidad al servidor. Cuando el 
 <img src="img/66-servidor-nivel-1.jpg" width="260" alt="Servidor en nivel 1">
 
 Si no te alcanzan los puntos, desde la misma pantalla podés ir a comprar más. En la pestaña **Beneficios** ves todo lo que desbloquea cada nivel.
+
+### Tus boosts
+
+<table>
+  <tr>
+    <td><img src="img/101-boosts-mis-servidores.jpg" width="260" alt="Los servidores que boosteaste, con su nivel y tus boosts en cada uno"></td>
+    <td><img src="img/102-retirar-boost.jpg" width="260" alt="Confirmación para retirar un boost, avisando que el servidor baja de nivel"></td>
+  </tr>
+</table>
+
+En **Configuración → Boosts de servidor** tenés arriba cómo funcionan los niveles y abajo **Servidores que boosteaste**: cada uno con su nivel, cuántos boosts tiene en total y cuántos pusiste vos. Un servidor queda en esa lista mientras tengas algún boost ahí, activo o retirado, y están ordenados por el último que pusiste.
+
+**Gestionar** te lleva a los boosts de ese servidor. Ahí ves tu saldo, podés poner otro y tenés la lista de los tuyos con la fecha de cada uno.
+
+**Retirar un boost.** Al lado de un boost activo está **Retirar**. Los 100 puntos no se devuelven, y si con eso el servidor baja de nivel, el aviso te dice en rojo qué pierden todos los miembros. El boost retirado queda en la lista, marcado como tal.
 
 ## 14. Problemas comunes
 
