@@ -16,7 +16,7 @@ Documentación central de Discordia.
 
 Este repositorio reúne la documentación que no pertenece a un solo servicio: cómo se comunican entre sí. No tiene código ni se despliega.
 
-Hoy tiene dos tipos de documentos:
+Hoy reúne contratos de eventos y documentación del proyecto:
 
 - **Los AsyncAPI** (carpeta [`asyncapi`](asyncapi)): describen cada evento que viaja por RabbitMQ, con quién lo publica, quién lo consume y qué hace con él. Hay un archivo por dominio:
 
@@ -32,8 +32,9 @@ Hoy tiene dos tipos de documentos:
 | [`messaging-broadcast.yaml`](asyncapi/messaging-broadcast.yaml) | El canal interno por el que las instancias de `messaging` se pasan los mensajes. Se genera solo, no se edita a mano. |
 
 - **Los documentos de decisiones y de operación**, en la raíz: cómo se reintentan y se apartan los eventos que fallan ([`reintentos-y-dlq.md`](reintentos-y-dlq.md)) y cómo `voice-sfu` pasó a autorizar con su propia copia de datos ([`voice-replica-migration.md`](voice-replica-migration.md)).
+- **La bitácora del proyecto** ([`bitacora.md`](site/content/bitacora.md)): registra la evolución semanal, las entregas, las decisiones arquitectónicas y el cierre del proyecto; también se publica en el sitio.
 
-Todo esto se publica como un sitio con la introducción del proyecto, los ADRs, los diagramas C4, los OpenAPI de los servicios y los AsyncAPI: <https://discordia-grupo01.github.io/docs/>. Se genera solo desde este repositorio (carpeta [`site`](site)) y desde la rama `main` de cada servicio.
+Todo esto se publica como un sitio con la introducción del proyecto, la bitácora, los ADRs, los diagramas C4, los OpenAPI de los servicios y los AsyncAPI: <https://discordia-grupo01.github.io/docs/>. Se genera solo desde este repositorio (carpeta [`site`](site)) y desde la rama `main` de cada servicio.
 
 Los campos, tipos y formatos de cada evento los define el repositorio [`events-contract`](https://github.com/discordia-grupo01/events-contract), y de ahí salen los schemas. Acá se explica el sentido de cada evento. Para que las dos cosas no se separen, el CI compara estos archivos contra el contrato.
 
@@ -100,5 +101,6 @@ No tiene tests propios. En cada pull request, en cada push a `develop` o `main` 
 ## Más documentación
 
 - [`events-contract`](https://github.com/discordia-grupo01/events-contract): el contrato de los eventos, de donde salen los schemas.
+- [Bitácora del proyecto](site/content/bitacora.md): cronología de trabajo, entregas y decisiones.
 - El README de cada servicio explica qué eventos publica y consume.
 - [`manuales`](manuales/README.md): las guías de usuario de las aplicaciones, empezando por la app mobile.
