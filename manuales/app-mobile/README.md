@@ -49,7 +49,8 @@ Hay dos maneras de tener Discordia en el celular:
 
 <!-- Captura del mail de confirmación (desde prod) -->
 
-5. Listo: volvé a la app, tocá **Volver al inicio de sesión** y entrá con tu correo y tu contraseña.
+5. El enlace abre la app y el correo queda confirmado ahí mismo.
+6. Listo: tocá **Volver al inicio de sesión** y entrá con tu correo y tu contraseña.
 
 Hasta que no confirmes el correo, la app no te deja entrar. Si el enlace venció cuando lo abrís, la app te muestra el botón **Reenviar confirmación** para pedir uno nuevo.
 
@@ -76,8 +77,8 @@ La sesión queda guardada en el celular: la próxima vez que abras la app, entr�
 
 1. En la pantalla de inicio de sesión, tocá **¿Olvidaste tu contraseña?**.
 2. Escribí el correo de tu cuenta y tocá **Enviar enlace**.
-3. Te llega un mail con un enlace. Tocalo y elegí la contraseña nueva.
-4. Volvé a la app y entrá con la contraseña nueva.
+3. Te llega un mail con un enlace. Tocalo y se abre la app.
+4. Elegí ahí la contraseña nueva y, apenas la guardás, ya entrás con ella.
 
 Por seguridad, la app siempre dice que mandó el mail, aunque el correo no tenga una cuenta. Si no te llega, fijate que lo hayas escrito bien.
 
@@ -372,7 +373,7 @@ Desde el menú del servidor, en **Configuración del servidor**, están:
 - **Registro de auditoría**: quién hizo cada acción de moderación y cuándo.
 - **Eliminar servidor**: lo borra para todos. Te pide escribir el nombre del servidor para confirmar, porque no se puede deshacer.
 
-Cada opción aparece solo si tu rol tiene el permiso que hace falta. El dueño del servidor las ve todas.
+**Boosts del servidor** y **Emojis personalizados** las ve cualquier miembro: los boosts, para mirar el nivel y boostear, y los emojis, para ver los que tiene la comunidad. El resto aparece solo si tu rol tiene el permiso que hace falta, y el dueño del servidor las ve todas.
 
 ### Perfil del servidor
 
@@ -468,9 +469,20 @@ En los tres casos podés escribir un motivo. Todo queda en el registro de audito
 
 ## 12. Configuración de tu cuenta
 
-<img src="img/36-configuracion.jpg" width="260" alt="Configuración de la cuenta">
+<table>
+  <tr>
+    <td><img src="img/36-configuracion.jpg" width="260" alt="Configuración: Mi cuenta y el principio de Facturación"></td>
+    <td><img src="img/49-configuracion-abajo.jpg" width="260" alt="Configuración: el resto de Facturación, Plataforma y cerrar sesión"></td>
+  </tr>
+</table>
 
-El engranaje de la barra de abajo abre la configuración de tu cuenta.
+El engranaje de la barra de abajo abre la configuración de tu cuenta. Las opciones vienen en tres grupos:
+
+- **Mi cuenta**: **Apariencia**, el tema de la app; **Notificaciones**, los avisos push; y **Seguridad**, las formas de proteger tu cuenta.
+- **Facturación**: **Premium**, **Suscripciones**, **Puntos**, **Boosts de servidor** e **Historial**. Todo eso está en [Premium, puntos y boosts](#13-premium-puntos-y-boosts).
+- **Plataforma**: **Estado de la plataforma**, para ver si algún servicio de Discordia está con problemas.
+
+Abajo de todo está **Cerrar sesión**.
 
 ### Seguridad
 
@@ -549,7 +561,7 @@ Los pagos se hacen en Mercado Pago. Discordia no guarda los datos de tu tarjeta.
 2. Tocá **Suscribirse**. La app te muestra qué estás por contratar: Discordia Premium a $ 4.999 por mes, que se renueva solo y podés cancelar cuando quieras.
 3. Revisá el **Email del pagador**. Viene con el correo de tu cuenta; cambialo si vas a pagar con otra cuenta de Mercado Pago.
 4. Tocá **Continuar a Mercado Pago** y completá el pago ahí.
-5. Volvé a la app. Verifica el pago y, cuando se aprueba, el plan pasa a decir **Activo hasta** con la fecha del próximo vencimiento.
+5. Cuando terminás, Mercado Pago vuelve solo a la app. La app verifica el pago y, cuando se aprueba, el plan pasa a decir **Activo hasta** con la fecha del próximo vencimiento.
 
 ### Qué te da Premium
 
@@ -581,9 +593,9 @@ Para cancelar, tocá **Cancelar renovación**. No perdés nada en el momento: la
 
 1. Entrá a **Configuración → Puntos**. Arriba ves tu **saldo actual**.
 2. Elegí uno de los paquetes, por ejemplo 100 puntos por $ 1.000 o 550 por $ 5.000.
-3. Completá el pago en Mercado Pago. Cuando se aprueba, los puntos se suman a tu saldo.
+3. Completá el pago en Mercado Pago. Al terminar volvés solo a la app y, cuando el pago se aprueba, los puntos se suman a tu saldo.
 
-En **Configuración → Historial** quedan todos tus pagos y movimientos de puntos.
+En **Configuración → Historial** quedan todos tus pagos y tus movimientos de puntos, en dos listas. Cada movimiento de boost dice a qué servidor fue, y con **Buscar por servidor** te quedás con los de uno solo; para volver a verlos todos, elegí **Todos los servidores**.
 
 ### Boostear un servidor
 
