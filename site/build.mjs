@@ -37,6 +37,7 @@ const OPERATION_DOCS = [
 ];
 
 const SECTIONS = [
+  { id: "bitacora", title: "Bitácora", text: "La evolución del proyecto, sus entregas y decisiones." },
   { id: "adr", title: "ADRs", text: "Decisiones de arquitectura y sus alternativas." },
   { id: "diagramas", title: "Diagramas", text: "Diagramas C4, despliegue y flujos principales." },
   { id: "openapi", title: "OpenAPI", text: "La API REST de cada servicio." },
@@ -78,6 +79,7 @@ function tableValue(md, label) {
 
 const ICONS = {
   "": '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  bitacora: '<path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8z"/><path d="M8 3v5h8"/><path d="M8 13h8"/><path d="M8 17h8"/>',
   adr: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
   diagramas: '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
   openapi: '<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>',
@@ -163,6 +165,12 @@ async function buildIntro() {
 <div class="cards">${SECTIONS.map((s) => `<a class="card" href="${s.id}/index.html"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></a>`).join("")}</div>
 <div class="md">${marked.parse(md)}<ul class="team">${TEAM.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
   await writePage("index.html", layout({ title: "Introducción", base: "", sectionId: "", body }));
+}
+
+async function buildBitacora() {
+  const md = await readText(path.join(here, "content", "bitacora.md"));
+  const body = `<article class="md">${marked.parse(md)}</article>`;
+  await writePage("bitacora/index.html", layout({ title: "Bitácora", base: "../", sectionId: "bitacora", body }));
 }
 
 async function buildAdrs() {
@@ -439,5 +447,6 @@ await cp(path.join(here, "assets"), path.join(dist, "assets"), { recursive: true
 await writeFile(path.join(dist, ".nojekyll"), "");
 
 await buildIntro();
-const counts = { adr: await buildAdrs(), diagramas: await buildDiagramas(), openapi: await buildOpenApi(), asyncapi: await buildAsyncApi(), operacion: await buildOperation(), manuales: await buildManuales() };
+await buildBitacora();
+const counts = { bitacora: 1, adr: await buildAdrs(), diagramas: await buildDiagramas(), openapi: await buildOpenApi(), asyncapi: await buildAsyncApi(), operacion: await buildOperation(), manuales: await buildManuales() };
 console.log("sitio generado en", dist, counts);
