@@ -281,7 +281,13 @@ Esta opción está solo en el APK de Android, no en Expo Go.
 3. Android te pregunta si querés compartir toda la pantalla o una sola app. Elegí y confirmá.
 4. El botón pasa a decir **Compartiendo** y tu pantalla aparece como un recuadro aparte, con la etiqueta **Compartiendo**, que ven todos los del canal. Para dejar de compartir, tocá el botón otra vez.
 
-Mientras compartís, todo lo que aparezca en la pantalla lo ven los demás, también las notificaciones. Si vas a mostrar algo privado, poné el celular en **No molestar** antes.
+Los demás la ven como un recuadro más del canal, al lado de la tarjeta de cada participante. En la lista de canales queda a la vista quién está compartiendo, cuánto hace que dura la llamada y el botón para desconectarte:
+
+<table width="75%">
+  <tr>
+    <td><img src="img/80-pantalla-compartida-web.jpg" width="100%" alt="Pantalla compartida vista desde la web, con la duración de la llamada y el botón para desconectarse en la lista de canales"></td>
+  </tr>
+</table>
 
 ## 8. Miembros y perfiles
 
