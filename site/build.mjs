@@ -44,6 +44,7 @@ const SECTIONS = [
   { id: "asyncapi", title: "AsyncAPI", text: "Los eventos entre servicios por RabbitMQ." },
   { id: "operacion", title: "Operación", text: "Reintentos, colas de eventos fallidos y réplicas." },
   { id: "manuales", title: "Manuales", text: "Guías de usuario de las aplicaciones, con capturas." },
+  { id: "retrospectiva", title: "Retrospectiva", text: "Qué nos pareció la materia, el TP y el grupo, y cómo nos vemos ahora." },
 ];
 
 let headingIds = new Map();
@@ -85,7 +86,8 @@ const ICONS = {
   openapi: '<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>',
   asyncapi: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
   operacion: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
-  manuales: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  manuales:'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  retrospectiva: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
   moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
   menu: '<path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/>',
@@ -441,6 +443,12 @@ async function buildManuales() {
   return manuals.length;
 }
 
+async function buildRetrospectiva() {
+  const md = await readText(path.join(here, "content", "retrospectiva.md"));
+  await writePage("retrospectiva/index.html", layout({ title: "Retrospectiva", base: "../", sectionId: "retrospectiva", body: `<article class="md">${marked.parse(md)}</article>` }));
+  return 1;
+}
+
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 await cp(path.join(here, "assets"), path.join(dist, "assets"), { recursive: true });
@@ -448,5 +456,5 @@ await writeFile(path.join(dist, ".nojekyll"), "");
 
 await buildIntro();
 await buildBitacora();
-const counts = { bitacora: 1, adr: await buildAdrs(), diagramas: await buildDiagramas(), openapi: await buildOpenApi(), asyncapi: await buildAsyncApi(), operacion: await buildOperation(), manuales: await buildManuales() };
+const counts = { bitacora: 1, adr: await buildAdrs(), diagramas: await buildDiagramas(), openapi: await buildOpenApi(), asyncapi: await buildAsyncApi(), operacion: await buildOperation(), manuales: await buildManuales(), retrospectiva: await buildRetrospectiva() };
 console.log("sitio generado en", dist, counts);
