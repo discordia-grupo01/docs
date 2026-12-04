@@ -327,6 +327,10 @@ function readSize(buf) {
   if (buf.length > 24 && buf.readUInt32BE(0) === 0x89504e47) {
     return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
   }
+  // GIF87a/GIF89a: el ancho y el alto van en la cabecera, en little endian.
+  if (buf.length > 10 && buf.readUInt32BE(0) === 0x47494638) {
+    return { width: buf.readUInt16LE(6), height: buf.readUInt16LE(8) };
+  }
   if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return null;
   let i = 2;
   while (i + 9 < buf.length) {

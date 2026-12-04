@@ -753,9 +753,9 @@ Cada boost cuesta 100 puntos, no vence y suma una unidad al servidor. Cuando el 
 | 2 | 15 | banner del servidor y adjuntos de hasta 25 MB para todos |
 | 3 | 30 | link de invitación propio, que no vence, e insignia de Servidor Boosteado |
 
-<img src="img/103-servidor-boosteado.jpg" width="260" alt="Servidor en el nivel máximo, con banner e insignia">
+<img src="img/113-icono-animado-vertical.gif" width="260" alt="Servidor en el nivel máximo: banner, insignia de Servidor Boosteado e ícono animado con su anillo dorado">
 
-Un servidor que llegó al nivel máximo se nota apenas entrás: tiene su banner arriba, la insignia de **Servidor Boosteado** al lado del nombre y el ícono con un anillo dorado en la barra de la izquierda.
+Un servidor que llegó al nivel máximo se nota apenas entrás: tiene su banner arriba, la insignia de **Servidor Boosteado** al lado del nombre y el ícono con un anillo dorado en la barra de la izquierda. Si el dueño le puso un GIF de ícono, desde el nivel 1 se mueve, y lo ven todos los miembros.
 
 <table>
   <tr>
