@@ -142,9 +142,15 @@ Un servidor es una comunidad: el grupo de la facultad, el de los amigos, el de u
   </tr>
 </table>
 
-**El menú del servidor.** Tocá el nombre del servidor, arriba de todo. Desde ahí podés invitar gente, cambiar las notificaciones del servidor, ver los boosts y los emojis, y, si tenés permisos, entrar a la configuración, crear canales y categorías o transferir la propiedad. Al final está **Abandonar servidor**.
+**El menú del servidor.** Tocá el nombre del servidor, arriba de todo. Desde ahí podés invitar gente, cambiar las notificaciones del servidor, ver los boosts y los emojis, y, si tenés permisos, entrar a la configuración, crear canales y categorías o [transferir la propiedad](#transferir-la-propiedad). Al final está **Abandonar servidor**.
 
 **Invitar a alguien.** En **Invitar** generás un enlace que dura 7 días. Si querés, le ponés un límite de usos: por ejemplo, 1 si es para una sola persona. Copiás el enlace y se lo pasás por donde quieras. Desde la misma pantalla podés revocar las invitaciones que ya no quieras que funcionen. Cuando el servidor llega al nivel 3 de boosts, tiene además un link propio que no vence.
+
+### Cuando un servidor está suspendido
+
+<img src="img/104-servidor-suspendido.jpg" width="260" alt="Servidor suspendido, con el triángulo de aviso en su ícono">
+
+A veces el equipo de la plataforma suspende un servidor. Mientras dure, su ícono queda con un triángulo de aviso en la barra de la izquierda y, al entrar, en vez de los canales ves el cartel que lo explica. El servidor sigue en tu lista y vas a poder entrar de nuevo cuando levanten la suspensión.
 
 ## 5. Chatear en un canal
 
@@ -190,6 +196,15 @@ Todos los formatos, con ejemplos, están en [Formato de mensajes](formato-de-men
 
 **Reacciones.** Elegí **Agregar reacción** y buscá el emoji, por categoría o escribiendo su nombre. En la pestaña **Del servidor** están los emojis propios de esa comunidad. Las reacciones aparecen debajo del mensaje con la cantidad de personas que las usaron; la tuya se ve resaltada. Si la tocás de nuevo, la sacás.
 
+**Reportar un mensaje.** Si algo no está bien, mantené apretado el mensaje y tocá **Reportar**. Elegí el motivo que mejor describa el problema: spam, acoso o insultos, discurso de odio, contenido violento, datos personales expuestos u otro. Después agregá un detalle si querés y confirmá. El reporte les llega a los moderadores del servidor.
+
+<table>
+  <tr>
+    <td><img src="img/83-reportar-mensaje.jpg" width="260" alt="Motivos para reportar un mensaje"></td>
+    <td><img src="img/84-reporte-enviado.jpg" width="260" alt="Aviso de que el reporte se envió"></td>
+  </tr>
+</table>
+
 <img src="img/11-busqueda.jpg" width="260" alt="Resultados de búsqueda de mensajes">
 
 **Buscar mensajes.** La lupa de arriba busca en todos los canales del servidor que podés ver. Con **De:** filtrás por autor. Al tocar un resultado, la app te lleva al mensaje dentro del canal.
@@ -231,7 +246,7 @@ Los mensajes directos son conversaciones de a dos, fuera de cualquier servidor. 
 
 **Durante la llamada** tenés los mismos botones que en un canal de voz: **Silenciar** el micrófono, **Activar** la cámara y **Finalizar**. Con la flecha de arriba a la derecha minimizás la llamada y seguís usando la app; para volver, tocá el cartel de la llamada.
 
-Si alguien te molesta, podés bloquearlo desde su perfil: deja de poder escribirte por privado.
+Si alguien te molesta, podés [bloquearlo](#bloquear-y-desbloquear) desde su perfil.
 
 ## 7. Canales de voz
 
@@ -302,6 +317,22 @@ El ícono de las dos personas, arriba a la derecha en un canal, abre la lista de
 
 Tocá a alguien para ver su perfil: su descripción, los servidores que tienen en común y sus roles en este servidor. Desde ahí podés mandarle un mensaje directo. En el menú **⋮** están las opciones para reportarlo o bloquearlo.
 
+### Bloquear y desbloquear
+
+<table>
+  <tr>
+    <td><img src="img/94-bloquear-usuario.jpg" width="260" alt="Confirmación antes de bloquear a alguien"></td>
+    <td><img src="img/95-dm-bloqueado.jpg" width="260" alt="La conversación con una persona bloqueada"></td>
+    <td><img src="img/96-desbloquear-usuario.jpg" width="260" alt="Confirmación para desbloquear a alguien"></td>
+  </tr>
+</table>
+
+Si alguien te molesta, abrí su perfil, tocá **⋮** y elegí **Bloquear**. El bloqueo corta para los dos lados: ninguno de los dos puede mandarle mensajes directos al otro ni empezar una llamada privada. Lo que ya se habían escrito se conserva para ambos.
+
+En la conversación con esa persona vas a ver la palabra **bloqueado** al lado de su nombre y, si intentás escribirle, el aviso de que no podés.
+
+Para desbloquearla, volvé a su perfil y tocá **Desbloquear** en el mismo menú. Desde ese momento vuelven a poder escribirse y llamarse.
+
 ## 9. Tu perfil
 
 <table>
@@ -350,7 +381,20 @@ Esta parte es para el dueño del servidor y para quienes tengan un rol con los p
 
 El **+** al lado del nombre de una categoría crea un canal adentro de ella. Elegís si es de texto o de voz, le ponés nombre y listo. Las categorías nuevas se crean desde el menú del servidor.
 
-Los tres puntos al lado de cada canal permiten cambiarle el nombre o el tema, ajustar sus permisos para cada rol (por ejemplo, un canal de anuncios donde solo escriben los ayudantes) o eliminarlo. Para cambiar el orden, mantené apretado un canal y arrastralo.
+Los tres puntos al lado de cada canal permiten cambiarle el nombre o el tema, ajustar sus [permisos para cada rol](#permisos-de-un-canal) o eliminarlo. Para cambiar el orden, mantené apretado un canal y arrastralo.
+
+### Permisos de un canal
+
+Un canal puede tener reglas propias, distintas de las del servidor: por ejemplo uno de anuncios donde solo escriben los ayudantes.
+
+<img src="img/93-permisos-canal.jpg" width="260" alt="Permisos de un canal, rol por rol">
+
+1. Tocá los tres puntos del canal y entrá a sus permisos.
+2. Vas a ver los roles. **@everyone** arranca sin excepciones, es decir que hereda lo del servidor; los demás muestran cuántos permisos tienen permitidos o denegados acá.
+3. Tocá un rol para prender o apagar cada permiso, o **Agregar rol** para sumar uno que todavía no tenga excepciones.
+4. Tocá **Guardar cambios**.
+
+Lo que cambies vale solo para ese canal. El dueño y los administradores tienen todos los permisos en todos los canales, sin importar estas excepciones.
 
 ### Configuración del servidor
 
@@ -429,6 +473,30 @@ Para editar la lista necesitás el permiso **Gestionar mensajes**.
 
 Desde ese momento, si alguien intenta mandar un mensaje que contiene alguna de esas palabras, el mensaje no se envía y queda marcado en rojo con el aviso "Tu mensaje contiene una palabra prohibida en este servidor" y la palabra que lo frenó. La regla vale para todos, también para el dueño. Con **Eliminar** se descarta y se puede escribir de nuevo sin esa palabra. Los mensajes que ya se habían mandado antes no cambian.
 
+### Revisar los reportes
+
+Cuando quedan reportes sin resolver, el ícono del servidor muestra una banderita y **Reportes** aparece con la cantidad.
+
+<table>
+  <tr>
+    <td><img src="img/86-insignia-reportes.jpg" width="260" alt="Banderita en el ícono del servidor cuando hay reportes sin resolver"></td>
+    <td><img src="img/87-config-servidor-reportes.jpg" width="260" alt="Reportes, con la cantidad pendiente, en la configuración del servidor"></td>
+  </tr>
+</table>
+
+1. Entrá a **Configuración del servidor → Reportes**. En **Pendientes** están los que falta resolver; en **Cerrados**, los que ya se resolvieron o se descartaron.
+2. Cada tarjeta dice el motivo, quién reportó y cuándo, y muestra el mensaje o el usuario en cuestión. **Ir al mensaje** te lleva al canal donde está.
+3. Con **Sancionar** elegís qué hacer con quien lo escribió: eliminar el mensaje, silenciar, expulsar o banear.
+4. **Resolver** cierra el reporte y **Descartar** lo cierra sin tomar medidas. En los dos casos pasa a **Cerrados**.
+
+<table>
+  <tr>
+    <td><img src="img/88-reportes-pendientes.jpg" width="260" alt="Un reporte pendiente, con Sancionar, Descartar y Resolver"></td>
+    <td><img src="img/89-sancionar.jpg" width="260" alt="Opciones de sanción sobre un reporte"></td>
+    <td><img src="img/90-banear-desde-reporte.jpg" width="260" alt="Banear al autor del mensaje reportado, con el motivo"></td>
+  </tr>
+</table>
+
 ### Roles y permisos
 
 <table>
@@ -465,6 +533,41 @@ En el perfil de un miembro, el menú **⋮** muestra las acciones de moderación
 - **Banear**: la saca y no la deja volver. Los baneos se revisan y se levantan desde **Configuración del servidor → Baneos**.
 
 En los tres casos podés escribir un motivo. Todo queda en el registro de auditoría.
+
+### Baneos
+
+<img src="img/91-baneos.jpg" width="260" alt="Lista de usuarios baneados, con la opción de revocar">
+
+En **Configuración del servidor → Baneos** está la lista de quienes no pueden entrar, con el motivo que se anotó. Con **Banear miembro** sumás a alguien sin pasar por su perfil, y el buscador te sirve cuando la lista es larga.
+
+**Revocar** levanta el baneo: la persona puede volver con una invitación válida, pero no recupera la membresía ni los roles que tenía.
+
+### Registro de auditoría
+
+<img src="img/92-registro-auditoria.jpg" width="260" alt="Registro de auditoría con un baneo">
+
+En **Configuración del servidor → Registro de auditoría** queda cada acción de moderación del servidor: quién la hizo, sobre quién y cuándo. Sirve para saber qué pasó sin depender de la memoria de nadie.
+
+### Transferir la propiedad
+
+Pasarle el servidor a otra persona es algo que solo puede hacer el dueño, desde el menú del servidor.
+
+<table>
+  <tr>
+    <td><img src="img/97-transferir-elegir-miembro.jpg" width="260" alt="Elegir al nuevo propietario entre los miembros"></td>
+    <td><img src="img/98-transferir-confirmar.jpg" width="260" alt="Confirmación con el miembro elegido y el aviso de que la propiedad no cambia todavía"></td>
+    <td><img src="img/99-transferencia-pendiente.jpg" width="260" alt="Transferencia pendiente, con la opción de cancelarla"></td>
+  </tr>
+</table>
+
+1. Tocá el nombre del servidor, arriba de todo, y elegí **Transferir propiedad**.
+2. Elegí a quién se la querés dar. Si hay muchos miembros, buscalo por nombre. Tocá **Continuar**.
+3. La app te recuerda que la propiedad no cambia hasta que la otra persona acepte. Tocá **Enviar solicitud**.
+4. Mientras siga pendiente, si volvés a entrar vas a ver a quién se la ofreciste y podés deshacerlo con **Cancelar transferencia**.
+
+<img src="img/100-transferencia-notificacion.jpg" width="260" alt="Aviso de transferencia de propiedad, con Rechazar y Aceptar">
+
+A la otra persona le llega un aviso al centro de notificaciones, con **Aceptar** y **Rechazar**. Hasta que no acepte, el servidor sigue siendo tuyo. Cuando acepta, pasa a ser el dueño y vos quedás como un miembro más, así que conviene estar seguro antes de ofrecerlo.
 
 ## 12. Configuración de tu cuenta
 
