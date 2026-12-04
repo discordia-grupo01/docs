@@ -23,10 +23,54 @@ Las capturas son de un Android con el tema oscuro. En iPhone la app se ve igual;
 
 ## 1. Instalar la app
 
-Hay dos maneras de tener Discordia en el celular:
+Hay dos maneras de usar Discordia en el celular: instalar el **APK de Android**, o abrirla adentro de **Expo Go**, una app gratis que se baja de la tienda. Cuál te conviene depende del teléfono que tengas y de lo que quieras hacer:
 
-- **APK de Android.** Es la app completa. Bajás el archivo, lo abrís y Android te va a pedir permiso para instalar apps de fuera de Play Store. Es la única versión que recibe notificaciones push y permite compartir pantalla en una llamada.
-- **Expo Go.** Sirve para probar la app sin instalar nada propio. Abrís Expo Go, escaneás el código QR que te pasen y la app se carga adentro. Funciona todo menos las notificaciones push y compartir pantalla.
+| Diferencias | APK de Android | Expo Go |
+|---|---|---|
+| Celulares | Solo Android | Android y iPhone |
+| Notificaciones push | Sí | No |
+| Compartir pantalla en una llamada | Sí | No |
+
+Todo lo demás funciona igual en las dos.
+
+<details>
+<summary><b>Instalar el APK en Android</b></summary>
+
+1. Desde el celular, entrá a la [última versión publicada](https://github.com/discordia-grupo01/app-mobile/releases/latest).
+2. Abajo de la descripción, en **Assets**, tocá el archivo que termina en `.apk` para bajarlo.
+3. Cuando termina la descarga, tocá **Abrir**. Si cerraste el aviso, el archivo queda en **Descargas**.
+4. Android te va a decir que esa app no tiene permiso para instalar aplicaciones desconocidas. Tocá **Configuración**, prendé **Permitir de esta fuente** y volvé atrás.
+5. Tocá **Instalar**. Si aparece un aviso de Play Protect, tocá **Instalar de todos modos**.
+6. Listo: abrí **Discordia** desde el cajón de aplicaciones.
+
+Para pasar a una versión nueva, repetís los mismos pasos: el APK nuevo se instala encima del anterior y no perdés la sesión.
+
+</details>
+
+<details>
+<summary><b>Usar Expo Go, con la app corriendo en tu computadora</b></summary>
+
+Esta opción es para quien tenga el código del proyecto y quiera probar sus propios cambios. El celular y la computadora tienen que estar en la misma red wifi.
+
+1. En la computadora, con [Node.js](https://nodejs.org) instalado, cloná el repositorio y entrá a la carpeta `app-mobile`.
+2. Copiá el archivo de variables e instalá las dependencias:
+
+   ```bash
+   cp .env.example .env
+   npm install
+   ```
+
+3. Levantá la app:
+
+   ```bash
+   npm start
+   ```
+
+4. La terminal muestra un código QR. Escanealo con Expo Go (Android) o con la cámara (iPhone).
+
+Si en vez de Expo Go preferís un build nativo en un emulador, `npm run android` (o `npm run ios`) compila la app en tu máquina, pero necesita el SDK de Android o Xcode. Está explicado en el [README de `app-mobile`](https://github.com/discordia-grupo01/app-mobile#readme).
+
+</details>
 
 ## 2. Crear una cuenta e iniciar sesión
 
@@ -49,7 +93,8 @@ Hay dos maneras de tener Discordia en el celular:
 
 <!-- Captura del mail de confirmación (desde prod) -->
 
-5. Listo: volvé a la app, tocá **Volver al inicio de sesión** y entrá con tu correo y tu contraseña.
+5. El enlace abre la app y el correo queda confirmado ahí mismo.
+6. Listo: tocá **Volver al inicio de sesión** y entrá con tu correo y tu contraseña.
 
 Hasta que no confirmes el correo, la app no te deja entrar. Si el enlace venció cuando lo abrís, la app te muestra el botón **Reenviar confirmación** para pedir uno nuevo.
 
@@ -76,8 +121,8 @@ La sesión queda guardada en el celular: la próxima vez que abras la app, entr�
 
 1. En la pantalla de inicio de sesión, tocá **¿Olvidaste tu contraseña?**.
 2. Escribí el correo de tu cuenta y tocá **Enviar enlace**.
-3. Te llega un mail con un enlace. Tocalo y elegí la contraseña nueva.
-4. Volvé a la app y entrá con la contraseña nueva.
+3. Te llega un mail con un enlace. Tocalo y se abre la app.
+4. Elegí ahí la contraseña nueva y, apenas la guardás, ya entrás con ella.
 
 Por seguridad, la app siempre dice que mandó el mail, aunque el correo no tenga una cuenta. Si no te llega, fijate que lo hayas escrito bien.
 
@@ -117,6 +162,17 @@ La pantalla tiene tres partes:
 
 Cuando un servidor o un canal tiene mensajes que no leíste, aparece un puntito blanco a su izquierda. Los números rojos son menciones o mensajes directos sin leer.
 
+### Marcar un servidor como leído
+
+<table>
+  <tr>
+    <td><img src="img/81-marcar-servidor-leido.jpg" width="260" alt="Opción Marcar como leído al mantener apretado un servidor"></td>
+    <td><img src="img/82-servidor-leido.jpg" width="260" alt="Los canales del servidor ya sin los puntitos de no leído"></td>
+  </tr>
+</table>
+
+Si se te juntaron mensajes que no te interesa leer, mantené apretado el ícono del servidor y tocá **Marcar como leído**: se van los puntitos de todos sus canales de una vez.
+
 ## 4. Servidores
 
 Un servidor es una comunidad: el grupo de la facultad, el de los amigos, el de una actividad que compartís con otros. Adentro se organiza en categorías y canales.
@@ -142,9 +198,15 @@ Un servidor es una comunidad: el grupo de la facultad, el de los amigos, el de u
   </tr>
 </table>
 
-**El menú del servidor.** Tocá el nombre del servidor, arriba de todo. Desde ahí podés invitar gente, cambiar las notificaciones del servidor, ver los boosts y los emojis, y, si tenés permisos, entrar a la configuración, crear canales y categorías o transferir la propiedad. Al final está **Abandonar servidor**.
+**El menú del servidor.** Tocá el nombre del servidor, arriba de todo. Desde ahí podés invitar gente, cambiar las notificaciones del servidor, ver los boosts y los emojis, y, si tenés permisos, entrar a la configuración, crear canales y categorías o [transferir la propiedad](#transferir-la-propiedad). Al final está **Abandonar servidor**.
 
 **Invitar a alguien.** En **Invitar** generás un enlace que dura 7 días. Si querés, le ponés un límite de usos: por ejemplo, 1 si es para una sola persona. Copiás el enlace y se lo pasás por donde quieras. Desde la misma pantalla podés revocar las invitaciones que ya no quieras que funcionen. Cuando el servidor llega al nivel 3 de boosts, tiene además un link propio que no vence.
+
+### Cuando un servidor está suspendido
+
+<img src="img/104-servidor-suspendido.jpg" width="260" alt="Servidor suspendido, con el triángulo de aviso en su ícono">
+
+A veces el equipo de la plataforma suspende un servidor. Mientras dure, su ícono queda con un triángulo de aviso en la barra de la izquierda y, al entrar, en vez de los canales ves el cartel que lo explica. El servidor sigue en tu lista y vas a poder entrar de nuevo cuando levanten la suspensión.
 
 ## 5. Chatear en un canal
 
@@ -158,6 +220,10 @@ Un servidor es una comunidad: el grupo de la facultad, el de los amigos, el de u
 Tocá un canal con **#** para abrirlo. Los mensajes más nuevos quedan abajo; para ver los anteriores, deslizá hacia arriba.
 
 **Escribir.** Usá el cuadro de abajo y tocá la flecha para mandar. Con el clip adjuntás archivos (hasta 10 MB cada uno, o 50 MB si tenés Premium) y con la carita agregás emojis.
+
+Si el archivo pesa más de lo permitido, el mensaje no se manda y la app te avisa debajo del cuadro de texto, con las dos formas de subir el límite: el nivel 2 de boosts lo lleva a 25 MB para todos los miembros de ese servidor, y Premium te da 50 MB en cualquiera.
+
+<img src="img/85-adjunto-pasado-de-tamano.jpg" width="260" alt="Aviso de que el archivo supera el límite, con las opciones para subirlo">
 
 **Darle formato al texto.** Los mensajes aceptan símbolos al estilo Markdown: `**negrita**`, `*cursiva*`, `~~tachado~~`, `||spoiler||`, listas, citas, títulos y bloques de código, entre otros. En la app los símbolos se ven mientras escribís y el formato aparece cuando mandás el mensaje.
 
@@ -189,6 +255,15 @@ Todos los formatos, con ejemplos, están en [Formato de mensajes](formato-de-men
 </table>
 
 **Reacciones.** Elegí **Agregar reacción** y buscá el emoji, por categoría o escribiendo su nombre. En la pestaña **Del servidor** están los emojis propios de esa comunidad. Las reacciones aparecen debajo del mensaje con la cantidad de personas que las usaron; la tuya se ve resaltada. Si la tocás de nuevo, la sacás.
+
+**Reportar un mensaje.** Si algo no está bien, mantené apretado el mensaje y tocá **Reportar**. Elegí el motivo que mejor describa el problema: spam, acoso o insultos, discurso de odio, contenido violento, datos personales expuestos u otro. Después agregá un detalle si querés y confirmá. El reporte les llega a los moderadores del servidor.
+
+<table>
+  <tr>
+    <td><img src="img/83-reportar-mensaje.jpg" width="260" alt="Motivos para reportar un mensaje"></td>
+    <td><img src="img/84-reporte-enviado.jpg" width="260" alt="Aviso de que el reporte se envió"></td>
+  </tr>
+</table>
 
 <img src="img/11-busqueda.jpg" width="260" alt="Resultados de búsqueda de mensajes">
 
@@ -231,7 +306,7 @@ Los mensajes directos son conversaciones de a dos, fuera de cualquier servidor. 
 
 **Durante la llamada** tenés los mismos botones que en un canal de voz: **Silenciar** el micrófono, **Activar** la cámara y **Finalizar**. Con la flecha de arriba a la derecha minimizás la llamada y seguís usando la app; para volver, tocá el cartel de la llamada.
 
-Si alguien te molesta, podés bloquearlo desde su perfil: deja de poder escribirte por privado.
+Si alguien te molesta, podés [bloquearlo](#bloquear-y-desbloquear) desde su perfil.
 
 ## 7. Canales de voz
 
@@ -302,6 +377,22 @@ El ícono de las dos personas, arriba a la derecha en un canal, abre la lista de
 
 Tocá a alguien para ver su perfil: su descripción, los servidores que tienen en común y sus roles en este servidor. Desde ahí podés mandarle un mensaje directo. En el menú **⋮** están las opciones para reportarlo o bloquearlo.
 
+### Bloquear y desbloquear
+
+<table>
+  <tr>
+    <td><img src="img/94-bloquear-usuario.jpg" width="260" alt="Confirmación antes de bloquear a alguien"></td>
+    <td><img src="img/95-dm-bloqueado.jpg" width="260" alt="La conversación con una persona bloqueada"></td>
+    <td><img src="img/96-desbloquear-usuario.jpg" width="260" alt="Confirmación para desbloquear a alguien"></td>
+  </tr>
+</table>
+
+Si alguien te molesta, abrí su perfil, tocá **⋮** y elegí **Bloquear**. El bloqueo corta para los dos lados: ninguno de los dos puede mandarle mensajes directos al otro ni empezar una llamada privada. Lo que ya se habían escrito se conserva para ambos.
+
+En la conversación con esa persona vas a ver la palabra **bloqueado** al lado de su nombre y, si intentás escribirle, el aviso de que no podés.
+
+Para desbloquearla, volvé a su perfil y tocá **Desbloquear** en el mismo menú. Desde ese momento vuelven a poder escribirse y llamarse.
+
 ## 9. Tu perfil
 
 <table>
@@ -333,7 +424,20 @@ En **Estado de actividad** elegís cómo te ven los demás:
 
 **Ajustar qué te avisa.** Cada servidor y cada canal tiene su propia configuración: desde el menú del servidor (**Notificaciones**) o desde los tres puntos de un canal. Podés elegir que te avise **Todos los mensajes**, **Solo menciones** o **Nada**, o silenciarlo del todo. Si un canal no tiene una configuración propia, usa la del servidor; eso es lo que significa la etiqueta "Heredado del servidor".
 
-**Notificaciones push.** En el APK, cuando no tenés la app abierta, te llegan al celular las menciones y los mensajes directos. Las prendés o apagás desde **Configuración → Notificaciones**.
+### Notificaciones push
+
+<table>
+  <tr>
+    <td><img src="img/111-notificacion-push.gif" width="260" alt="Aviso de una mención que llega al celular con la app cerrada"></td>
+    <td><img src="img/112-notificaciones-celular.jpg" width="260" alt="Un mensaje directo y una mención de Discordia en el panel de notificaciones del celular"></td>
+  </tr>
+</table>
+
+**Te llegan aunque no tengas la app abierta.** En el APK, los mensajes directos y las menciones aparecen como aviso en el celular. El aviso te dice quién escribió y dónde: en un directo, el nombre de la persona y el mensaje; en un canal, el nombre de quien escribió con el canal, y abajo el servidor y el mensaje, con la mención mostrada por el nombre del rol. Tocá el aviso y la app se abre en esa conversación.
+
+**Mientras no las abras** se van juntando en el panel de notificaciones del celular y el ícono de Discordia queda con el número de pendientes. Cuando entrás a la conversación, el aviso se borra solo.
+
+**Qué te avisa.** Valen las mismas preferencias de más arriba: si silenciaste un servidor o un canal, tampoco te llega el aviso al celular. Para prenderlas o apagarlas del todo, entrá a **Configuración → Notificaciones**.
 
 ## 11. Administrar un servidor
 
@@ -350,7 +454,20 @@ Esta parte es para el dueño del servidor y para quienes tengan un rol con los p
 
 El **+** al lado del nombre de una categoría crea un canal adentro de ella. Elegís si es de texto o de voz, le ponés nombre y listo. Las categorías nuevas se crean desde el menú del servidor.
 
-Los tres puntos al lado de cada canal permiten cambiarle el nombre o el tema, ajustar sus permisos para cada rol (por ejemplo, un canal de anuncios donde solo escriben los ayudantes) o eliminarlo. Para cambiar el orden, mantené apretado un canal y arrastralo.
+Los tres puntos al lado de cada canal permiten cambiarle el nombre o el tema, ajustar sus [permisos para cada rol](#permisos-de-un-canal) o eliminarlo. Para cambiar el orden, mantené apretado un canal y arrastralo.
+
+### Permisos de un canal
+
+Un canal puede tener reglas propias, distintas de las del servidor: por ejemplo uno de anuncios donde solo escriben los ayudantes.
+
+<img src="img/93-permisos-canal.jpg" width="260" alt="Permisos de un canal, rol por rol">
+
+1. Tocá los tres puntos del canal y entrá a sus permisos.
+2. Vas a ver los roles. **@everyone** arranca sin excepciones, es decir que hereda lo del servidor; los demás muestran cuántos permisos tienen permitidos o denegados acá.
+3. Tocá un rol para prender o apagar cada permiso, o **Agregar rol** para sumar uno que todavía no tenga excepciones.
+4. Tocá **Guardar cambios**.
+
+Lo que cambies vale solo para ese canal. El dueño y los administradores tienen todos los permisos en todos los canales, sin importar estas excepciones.
 
 ### Configuración del servidor
 
@@ -372,7 +489,7 @@ Desde el menú del servidor, en **Configuración del servidor**, están:
 - **Registro de auditoría**: quién hizo cada acción de moderación y cuándo.
 - **Eliminar servidor**: lo borra para todos. Te pide escribir el nombre del servidor para confirmar, porque no se puede deshacer.
 
-Cada opción aparece solo si tu rol tiene el permiso que hace falta. El dueño del servidor las ve todas.
+**Boosts del servidor** y **Emojis personalizados** las ve cualquier miembro: los boosts, para mirar el nivel y boostear, y los emojis, para ver los que tiene la comunidad. El resto aparece solo si tu rol tiene el permiso que hace falta, y el dueño del servidor las ve todas.
 
 ### Perfil del servidor
 
@@ -429,6 +546,30 @@ Para editar la lista necesitás el permiso **Gestionar mensajes**.
 
 Desde ese momento, si alguien intenta mandar un mensaje que contiene alguna de esas palabras, el mensaje no se envía y queda marcado en rojo con el aviso "Tu mensaje contiene una palabra prohibida en este servidor" y la palabra que lo frenó. La regla vale para todos, también para el dueño. Con **Eliminar** se descarta y se puede escribir de nuevo sin esa palabra. Los mensajes que ya se habían mandado antes no cambian.
 
+### Revisar los reportes
+
+Cuando quedan reportes sin resolver, el ícono del servidor muestra una banderita y **Reportes** aparece con la cantidad.
+
+<table>
+  <tr>
+    <td><img src="img/86-insignia-reportes.jpg" width="260" alt="Banderita en el ícono del servidor cuando hay reportes sin resolver"></td>
+    <td><img src="img/87-config-servidor-reportes.jpg" width="260" alt="Reportes, con la cantidad pendiente, en la configuración del servidor"></td>
+  </tr>
+</table>
+
+1. Entrá a **Configuración del servidor → Reportes**. En **Pendientes** están los que falta resolver; en **Cerrados**, los que ya se resolvieron o se descartaron.
+2. Cada tarjeta dice el motivo, quién reportó y cuándo, y muestra el mensaje o el usuario en cuestión. **Ir al mensaje** te lleva al canal donde está.
+3. Con **Sancionar** elegís qué hacer con quien lo escribió: eliminar el mensaje, silenciar, expulsar o banear.
+4. **Resolver** cierra el reporte y **Descartar** lo cierra sin tomar medidas. En los dos casos pasa a **Cerrados**.
+
+<table>
+  <tr>
+    <td><img src="img/88-reportes-pendientes.jpg" width="260" alt="Un reporte pendiente, con Sancionar, Descartar y Resolver"></td>
+    <td><img src="img/89-sancionar.jpg" width="260" alt="Opciones de sanción sobre un reporte"></td>
+    <td><img src="img/90-banear-desde-reporte.jpg" width="260" alt="Banear al autor del mensaje reportado, con el motivo"></td>
+  </tr>
+</table>
+
 ### Roles y permisos
 
 <table>
@@ -466,11 +607,57 @@ En el perfil de un miembro, el menú **⋮** muestra las acciones de moderación
 
 En los tres casos podés escribir un motivo. Todo queda en el registro de auditoría.
 
+### Baneos
+
+<img src="img/91-baneos.jpg" width="260" alt="Lista de usuarios baneados, con la opción de revocar">
+
+En **Configuración del servidor → Baneos** está la lista de quienes no pueden entrar, con el motivo que se anotó. Con **Banear miembro** sumás a alguien sin pasar por su perfil, y el buscador te sirve cuando la lista es larga.
+
+**Revocar** levanta el baneo: la persona puede volver con una invitación válida, pero no recupera la membresía ni los roles que tenía.
+
+### Registro de auditoría
+
+<img src="img/92-registro-auditoria.jpg" width="260" alt="Registro de auditoría con un baneo">
+
+En **Configuración del servidor → Registro de auditoría** queda cada acción de moderación del servidor: quién la hizo, sobre quién y cuándo. Sirve para saber qué pasó sin depender de la memoria de nadie.
+
+### Transferir la propiedad
+
+Pasarle el servidor a otra persona es algo que solo puede hacer el dueño, desde el menú del servidor.
+
+<table>
+  <tr>
+    <td><img src="img/97-transferir-elegir-miembro.jpg" width="260" alt="Elegir al nuevo propietario entre los miembros"></td>
+    <td><img src="img/98-transferir-confirmar.jpg" width="260" alt="Confirmación con el miembro elegido y el aviso de que la propiedad no cambia todavía"></td>
+    <td><img src="img/99-transferencia-pendiente.jpg" width="260" alt="Transferencia pendiente, con la opción de cancelarla"></td>
+  </tr>
+</table>
+
+1. Tocá el nombre del servidor, arriba de todo, y elegí **Transferir propiedad**.
+2. Elegí a quién se la querés dar. Si hay muchos miembros, buscalo por nombre. Tocá **Continuar**.
+3. La app te recuerda que la propiedad no cambia hasta que la otra persona acepte. Tocá **Enviar solicitud**.
+4. Mientras siga pendiente, si volvés a entrar vas a ver a quién se la ofreciste y podés deshacerlo con **Cancelar transferencia**.
+
+<img src="img/100-transferencia-notificacion.jpg" width="260" alt="Aviso de transferencia de propiedad, con Rechazar y Aceptar">
+
+A la otra persona le llega un aviso al centro de notificaciones, con **Aceptar** y **Rechazar**. Hasta que no acepte, el servidor sigue siendo tuyo. Cuando acepta, pasa a ser el dueño y vos quedás como un miembro más, así que conviene estar seguro antes de ofrecerlo.
+
 ## 12. Configuración de tu cuenta
 
-<img src="img/36-configuracion.jpg" width="260" alt="Configuración de la cuenta">
+<table>
+  <tr>
+    <td><img src="img/36-configuracion.jpg" width="260" alt="Configuración: Mi cuenta y el principio de Facturación"></td>
+    <td><img src="img/49-configuracion-abajo.jpg" width="260" alt="Configuración: el resto de Facturación, Plataforma y cerrar sesión"></td>
+  </tr>
+</table>
 
-El engranaje de la barra de abajo abre la configuración de tu cuenta.
+El engranaje de la barra de abajo abre la configuración de tu cuenta. Las opciones vienen en tres grupos:
+
+- **Mi cuenta**: **Apariencia**, el tema de la app; **Notificaciones**, los avisos push; y **Seguridad**, las formas de proteger tu cuenta.
+- **Facturación**: **Premium**, **Suscripciones**, **Puntos**, **Boosts de servidor** e **Historial**. Todo eso está en [Premium, puntos y boosts](#13-premium-puntos-y-boosts).
+- **Plataforma**: **Estado de la plataforma**, para ver si algún servicio de Discordia está con problemas.
+
+Abajo de todo está **Cerrar sesión**.
 
 ### Seguridad
 
@@ -526,6 +713,21 @@ Desde ese momento, cuando cierres sesión en este celular, vas a poder [entrar c
 
 Elegís entre el **modo oscuro** y el **modo claro**. El cambio se aplica en toda la app al instante.
 
+### Estado de la plataforma
+
+<table>
+  <tr>
+    <td><img src="img/106-estado-plataforma-normal.jpg" width="260" alt="Estado de la plataforma sin incidentes"></td>
+    <td><img src="img/105-estado-plataforma.jpg" width="260" alt="Estado de la plataforma con un mantenimiento en curso y un incidente activo"></td>
+  </tr>
+</table>
+
+En **Configuración → Estado de la plataforma** ves cómo anda Discordia en este momento. Cuando está todo bien, el resumen de arriba lo dice y no hay nada más. Cuando hay algo, ese resumen cambia, por ejemplo a un mantenimiento en curso, y abajo aparecen los **incidentes activos**: qué está pasando, a qué parte de la app afecta y desde cuándo.
+
+<img src="img/110-barra-incidente.jpg" width="260" alt="Barra de aviso de un incidente, arriba de todo">
+
+Mientras haya un incidente abierto, la app te avisa con una barra arriba de todo, la veas en la pantalla que la veas. Con **Ver estado** llegás a esta pantalla, y con la cruz la ocultás hasta que abras la app de nuevo.
+
 ## 13. Premium, puntos y boosts
 
 Hay dos cosas que se pagan, y conviene no confundirlas:
@@ -549,7 +751,7 @@ Los pagos se hacen en Mercado Pago. Discordia no guarda los datos de tu tarjeta.
 2. Tocá **Suscribirse**. La app te muestra qué estás por contratar: Discordia Premium a $ 4.999 por mes, que se renueva solo y podés cancelar cuando quieras.
 3. Revisá el **Email del pagador**. Viene con el correo de tu cuenta; cambialo si vas a pagar con otra cuenta de Mercado Pago.
 4. Tocá **Continuar a Mercado Pago** y completá el pago ahí.
-5. Volvé a la app. Verifica el pago y, cuando se aprueba, el plan pasa a decir **Activo hasta** con la fecha del próximo vencimiento.
+5. Cuando terminás, Mercado Pago vuelve solo a la app. La app verifica el pago y, cuando se aprueba, el plan pasa a decir **Activo hasta** con la fecha del próximo vencimiento.
 
 ### Qué te da Premium
 
@@ -559,6 +761,17 @@ Los pagos se hacen en Mercado Pago. Discordia no guarda los datos de tu tarjeta.
 - **Emojis animados**: podés usar emojis GIF en tus mensajes y reacciones.
 - **Emojis de todos tus servidores**: en el selector de emojis, la pestaña **Del servidor** te muestra los emojis propios de todos los servidores de los que sos miembro, no solo los del servidor donde estás escribiendo.
 - **Insignia Premium**: aparece al lado de tu nombre en tu perfil, para vos y para los demás.
+
+<table>
+  <tr>
+    <td><img src="img/108-emojis-de-todos-los-servidores.jpg" width="260" alt="La pestaña Del servidor del selector de emojis, con los emojis de varios servidores"></td>
+    <td><img src="img/109-reaccion-premium.jpg" width="260" alt="Aviso de que sumarse a una reacción con un emoji animado es de Premium"></td>
+  </tr>
+</table>
+
+Así se ve la pestaña **Del servidor** del selector de emojis: los de la comunidad donde estás escribiendo y también los de los otros servidores de los que sos miembro, agrupados por servidor. Los que necesitan Premium, como los animados y los de otras comunidades, llevan una insignia chiquita, y abajo queda el acceso para suscribirte.
+
+Con las reacciones pasa lo mismo. Si tocás una que alguien hizo con un emoji animado y no tenés Premium, la app te explica por qué no podés sumarte. Verla, la ves igual que todos.
 
 <img src="img/56-perfil-premium.jpg" width="260" alt="Perfil con la insignia Premium">
 
@@ -581,9 +794,9 @@ Para cancelar, tocá **Cancelar renovación**. No perdés nada en el momento: la
 
 1. Entrá a **Configuración → Puntos**. Arriba ves tu **saldo actual**.
 2. Elegí uno de los paquetes, por ejemplo 100 puntos por $ 1.000 o 550 por $ 5.000.
-3. Completá el pago en Mercado Pago. Cuando se aprueba, los puntos se suman a tu saldo.
+3. Completá el pago en Mercado Pago. Al terminar volvés solo a la app y, cuando el pago se aprueba, los puntos se suman a tu saldo.
 
-En **Configuración → Historial** quedan todos tus pagos y movimientos de puntos.
+En **Configuración → Historial** quedan todos tus pagos y tus movimientos de puntos, en dos listas. Cada movimiento de boost dice a qué servidor fue, y con **Buscar por servidor** te quedás con los de uno solo; para volver a verlos todos, elegí **Todos los servidores**.
 
 ### Boostear un servidor
 
@@ -596,6 +809,10 @@ Cada boost cuesta 100 puntos, no vence y suma una unidad al servidor. Cuando el 
 | 1 | 5 | más emojis personalizados e ícono animado |
 | 2 | 15 | banner del servidor y adjuntos de hasta 25 MB para todos |
 | 3 | 30 | link de invitación propio, que no vence, e insignia de Servidor Boosteado |
+
+<img src="img/113-icono-animado-vertical.gif" width="260" alt="Servidor en el nivel máximo: banner, insignia de Servidor Boosteado e ícono animado con su anillo dorado">
+
+Un servidor que llegó al nivel máximo se nota apenas entrás: tiene su banner arriba, la insignia de **Servidor Boosteado** al lado del nombre y el ícono con un anillo dorado en la barra de la izquierda. Si el dueño le puso un GIF de ícono, desde el nivel 1 se mueve, y lo ven todos los miembros.
 
 <table>
   <tr>
@@ -618,6 +835,21 @@ Cada boost cuesta 100 puntos, no vence y suma una unidad al servidor. Cuando el 
 
 Si no te alcanzan los puntos, desde la misma pantalla podés ir a comprar más. En la pestaña **Beneficios** ves todo lo que desbloquea cada nivel.
 
+### Tus boosts
+
+<table>
+  <tr>
+    <td><img src="img/101-boosts-mis-servidores.jpg" width="260" alt="Los servidores que boosteaste, con su nivel y tus boosts en cada uno"></td>
+    <td><img src="img/102-retirar-boost.jpg" width="260" alt="Confirmación para retirar un boost, avisando que el servidor baja de nivel"></td>
+  </tr>
+</table>
+
+En **Configuración → Boosts de servidor** tenés arriba cómo funcionan los niveles y abajo **Servidores que boosteaste**: cada uno con su nivel, cuántos boosts tiene en total y cuántos pusiste vos. Un servidor queda en esa lista mientras tengas algún boost ahí, activo o retirado, y están ordenados por el último que pusiste.
+
+**Gestionar** te lleva a los boosts de ese servidor. Ahí ves tu saldo, podés poner otro y tenés la lista de los tuyos con la fecha de cada uno.
+
+**Retirar un boost.** Al lado de un boost activo está **Retirar**. Los 100 puntos no se devuelven, y si con eso el servidor baja de nivel, el aviso te dice en rojo qué pierden todos los miembros. El boost retirado queda en la lista, marcado como tal.
+
 ## 14. Problemas comunes
 
 **No me llega el mail de confirmación.** Revisá spam y promociones, y fijate que el correo esté bien escrito. Si el enlace te llegó pero ya venció, al abrirlo la app te ofrece **Reenviar confirmación**.
@@ -627,5 +859,11 @@ Si no te alcanzan los puntos, desde la misma pantalla podés ir a comprar más. 
 **No puedo entrar a un canal de voz.** Fijate que la app tenga permiso para usar el micrófono, en los ajustes del celular. Si dice que la voz no está disponible, esperá unos minutos y probá de nuevo.
 
 **No me llegan notificaciones push.** Solo funcionan en el APK, no en Expo Go. Revisá que estén prendidas en **Configuración → Notificaciones**, que el celular no tenga bloqueadas las notificaciones de la app y que no estés en **No molestar**.
+
+<img src="img/107-sin-conexion.jpg" width="260" alt="Aviso de sin conexión, con el botón Reintentar">
+
+**Aparece el cartel "Sin conexión" en un canal.** La app perdió la conexión con el servidor y no logró recuperarla sola. Tocá **Reintentar** para volver a conectarte, sin cerrar la app.
+
+<!-- fin-captura -->
 
 **Me sacaron de un servidor.** Si te expulsaron, podés volver con una invitación nueva. Si te banearon, no vas a poder entrar hasta que un moderador levante el baneo.
